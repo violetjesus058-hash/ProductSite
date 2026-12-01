@@ -8,6 +8,34 @@
 * { box-sizing:border-box; }
 html { background:var(--paper); }
 body { margin:0; min-width:320px; background:var(--paper); color:var(--ink); font-family:'Manrope','Noto Sans SC',system-ui,sans-serif; }
+
+/* Kakobuy service announcement: sticky full-width status bar above the page shell. */
+.site-announcement { position:sticky; top:0; z-index:70; width:100%; background:#171614; color:#fff; border-top:3px solid var(--coral); }
+.site-announcement-inner { display:flex; align-items:center; gap:14px; width:100%; max-width:1600px; min-height:52px; margin:0 auto; padding:9px clamp(14px,3vw,32px); }
+.site-announcement-status { display:inline-flex; align-items:center; flex:0 0 auto; gap:6px; padding:4px 9px; border-radius:999px; background:#2f7d57; color:#fff; font-size:10px; font-weight:800; letter-spacing:.12em; line-height:1; }
+.site-announcement-status i { width:6px; height:6px; border-radius:50%; background:#b7f7cf; box-shadow:0 0 0 3px rgba(183,247,207,.15); }
+.site-announcement-message { display:flex; align-items:baseline; gap:7px; flex:1 1 auto; min-width:0; margin:0; font-size:14px; line-height:1.35; }
+.site-announcement-message strong { font-weight:700; }
+.site-announcement-message span { color:rgba(255,255,255,.72); }
+.site-announcement-actions { display:flex; align-items:center; flex:0 0 auto; gap:13px; }
+.site-announcement-cta { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:4px; background:#fff; color:#171614; font-size:12px; font-weight:800; line-height:1; white-space:nowrap; }
+.site-announcement-cta:hover { background:#f1ede6; }
+.site-announcement-dismiss { padding:6px 2px; color:rgba(255,255,255,.68); font-size:11px; line-height:1; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.site-announcement-dismiss:hover { color:#fff; }
+body.has-announcement .catalog-header { top:var(--announcement-height,0px); }
+body.has-announcement .catalog-rail { top:var(--announcement-height,0px); }
+body.has-announcement .mobile-icon-rail { top:var(--announcement-height,0px); }
+body.has-announcement .spreadsheet-brand-cards { top:var(--announcement-height,0px); }
+body.has-announcement .spreadsheet-marquee-rail { top:calc(86px + var(--announcement-height,0px)); }
+@media (max-width:760px) {
+  .site-announcement-inner { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"status message" "actions actions"; align-items:start; gap:7px 10px; padding:10px 14px; }
+  .site-announcement-status { grid-area:status; align-self:start; }
+  .site-announcement-message { grid-area:message; display:block; font-size:13px; }
+  .site-announcement-message strong { display:block; }
+  .site-announcement-message span { display:block; margin-top:2px; }
+  .site-announcement-actions { grid-area:actions; justify-content:space-between; gap:10px; }
+  .site-announcement-cta { padding:8px 12px; }
+}
 button, input, select { font:inherit; }
 button { border:0; background:none; color:inherit; }
 button:not(:disabled), a { cursor:pointer; }

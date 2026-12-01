@@ -7,6 +7,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { getSiteLanguage } from "./lib/siteLanguage";
 import { capturePreferredPlatform } from "./lib/platformPreference";
+import KakobuyAnnouncement from "./components/KakobuyAnnouncement";
 const Home = lazy(() => import("./pages/Home"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const AdminRequests = lazy(() => import("./pages/AdminRequests"));
@@ -61,6 +62,7 @@ export default function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
+          <KakobuyAnnouncement />
           <Suspense fallback={<div className="route-loading" role="status">Loading…</div>}>
             <Switch>
               <Route path="/" component={SpreadsheetCatalog1} />
