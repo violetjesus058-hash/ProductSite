@@ -181,7 +181,7 @@ function toProduct(record) {
     stock: String(record.stock || "In stock").trim() || "In stock",
     shop: String(record.shop || "").trim(),
     shopUrl: String(record.shopUrl || "").trim(),
-    url: String(record.url || "").trim(),
+    url: String(record.url || "").trim().replace(/^https:\/\/www\.kakobuy\.com\//i, "https://kakobuy.com/"),
     images,
     tags: splitList(record.tags),
     collectedAt: String(record.collectedAt || "").trim(),
@@ -321,8 +321,8 @@ async function writeCatalogCsv(rows, platformSourcesFor) {
       agents_count: sources.length,
       first_agent: sources[0]?.name || "Oopbuy",
       product_link: /kakobuy\.com/i.test(row.url || "")
-        ? row.url
-        : `https://www.kakobuy.com/item/details?url=${encodeURIComponent(`https://weidian.com/item.html?itemID=${row.sourceProductId}`)}&affcode=vxxss`,
+        ? row.url.replace(/^https:\/\/www\.kakobuy\.com\//i, "https://kakobuy.com/")
+        : `https://kakobuy.com/item/details?url=${encodeURIComponent(`https://weidian.com/item.html?itemID=${row.sourceProductId}`)}&affcode=vxxss`,
       image_url: absoluteUrl(splitList(row.images)[0] || placeholder),
       style_id: row.id,
       refreshed: String(row.priceCheckedAt || "").slice(0, 10),

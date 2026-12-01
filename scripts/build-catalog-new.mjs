@@ -279,7 +279,7 @@ function main() {
       category: first.category,
       subCategory: first.subCategory,
       shopUrl: first.shopUrl,
-      productUrl: first.url,
+      productUrl: String(first.url || "").replace(/^https:\/\/www\.kakobuy\.com\//i, "https://kakobuy.com/"),
       refreshed: String(first.priceCheckedAt || "").slice(0, 10),
       gallery,
       styles,

@@ -9,7 +9,7 @@ describe("sampled shopping platform sources", () => {
     const sources = platformSourcesFor({ sourceProductId: sampleId });
     const byName = new Map(sources.map((source) => [source.name, source.url]));
     expect(sources[0]).toMatchObject({ name: "Oopbuy", primary: true, url: `https://oopbuy.com/product/weidian/${sampleId}?inviteCode=Y5DH4UF2W` });
-    expect(sources.find((source) => source.name === "Kakobuy")).toMatchObject({ url: `https://www.kakobuy.com/item/details?url=${encodeURIComponent(`https://weidian.com/item.html?itemID=${sampleId}`)}&affcode=vxxss` });
+    expect(sources.find((source) => source.name === "Kakobuy")).toMatchObject({ url: `https://kakobuy.com/item/details?url=${encodeURIComponent(`https://weidian.com/item.html?itemID=${sampleId}`)}&affcode=vxxss` });
     expect(byName.get("Joyagoo")).toBe(`https://joyagoo.com/product?id=${sampleId}&platform=WEIDIAN&productUrl=&productPwd=`);
     expect(byName.get("EastMallBuy")).toContain(`url=${encodeURIComponent(sourceUrl)}`);
     expect(byName.get("EastMallBuy")).toContain("inviter=valeriyachentsov");

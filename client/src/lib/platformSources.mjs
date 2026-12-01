@@ -84,7 +84,7 @@ export function platformSourcesFor(product, options = {}) {
   const sourceUrl = `https://shop1784277725.v.weidian.com/item.html?itemID=${targetId}`;
   const encodedSourceUrl = encodeURIComponent(sourceUrl);
   // Kakobuy 链接统一按当前最新的商品 id 生成，不使用 CSV 中可能已过期的 url
-  const kakobuyUrl = `https://www.kakobuy.com/item/details?url=${encodedWeidianUrl}&affcode=vxxss`;
+  const kakobuyUrl = `https://kakobuy.com/item/details?url=${encodedWeidianUrl}&affcode=vxxss`;
   const sources = [
     { name: "Oopbuy", url: `https://oopbuy.com/product/weidian/${encodedId}?inviteCode=Y5DH4UF2W`, primary: true },
     { name: "Kakobuy", url: kakobuyUrl },
