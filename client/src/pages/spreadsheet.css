@@ -124,6 +124,7 @@
 .spreadsheet-quick-category-label strong { font-size: 12px; }
 .spreadsheet-quick-category-label small { color: var(--sheet-muted); font-size: 9px; }
 .spreadsheet-quick-category-buttons { flex: 1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.spreadsheet-quick-category-buttons.has-selection { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .spreadsheet-quick-category-buttons button { position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0; border: 1px solid var(--sheet-line); border-radius: 7px; background: var(--sheet-paper); color: var(--sheet-ink); cursor: pointer; text-align: left; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
 .spreadsheet-quick-category-buttons button:hover, .spreadsheet-quick-category-buttons button.is-active { border-color: var(--sheet-accent); box-shadow: 0 0 0 1px var(--sheet-accent); }
 .spreadsheet-quick-category-buttons button:hover { transform: translateY(-1px); }
@@ -299,6 +300,7 @@
   .spreadsheet-header nav { gap: 12px; }
   .spreadsheet-content { width: min(100% - 32px, 760px); padding-top: 32px; }
   .spreadsheet-quick-category-buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .spreadsheet-quick-category-buttons.has-selection { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .spreadsheet-quick-category-buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .spreadsheet-quick-category-image { height: 76px; }
   .spreadsheet-table { min-width: 1100px; }
@@ -330,6 +332,7 @@
   .spreadsheet-quick-categories { flex-direction: column; align-items: stretch; gap: 8px; padding: 9px 11px; }
   .spreadsheet-quick-category-label { flex-direction: row; align-items: baseline; gap: 8px; min-width: 0; }
   .spreadsheet-quick-category-buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .spreadsheet-quick-category-buttons.has-selection { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .spreadsheet-quick-category-image { height: 64px; }
   .spreadsheet-quick-category-button-label { justify-content: center; min-height: 26px; padding: 4px; text-align: center; }
   .spreadsheet-quick-category-button-label svg { display: none; }

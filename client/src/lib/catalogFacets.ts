@@ -114,6 +114,7 @@ export function subcategorySlug(item: CatalogFacetItem) {
 }
 
 const CATEGORY_MATCHERS: Record<string, (item: CatalogFacetItem) => boolean> = {
+  selection: (item) => normalizeFacetToken(item.subCategory) === "selection",
   clothing: (item) => normalizeFacetToken(item.category) === "clothing",
   shoe: (item) => normalizeFacetToken(item.category) === "shoe",
   sneakers: (item) => normalizeFacetToken(item.category) === "shoe" && subcategorySlug(item) === "sneakers",

@@ -474,6 +474,12 @@ export default function SpreadsheetCatalog1() {
   const lastSyncedViewRef = useRef<ViewState | null>(null);
   const urlSyncedRef = useRef(false);
   const popNavigationRef = useRef(false);
+  // /spreadsheet1 的排查入口：把源数据里的 Selection 兜底分类单独暴露出来。
+  const showSelectionCategory = catalogBasePath().endsWith("/catalog-data-1");
+  const quickCategoryDefinitions = useMemo(
+    () => showSelectionCategory ? [...quickCategoryOptions, { key: "selection", label: "Selection" }] : quickCategoryOptions,
+    [showSelectionCategory],
+  );
 
   useEffect(() => { saveLocalPreference(THEME_STORAGE_KEY, catalogTheme); }, [catalogTheme]);
   useEffect(() => () => { if (menuNoticeTimerRef.current !== null) window.clearTimeout(menuNoticeTimerRef.current); }, []);
@@ -591,10 +597,12 @@ export default function SpreadsheetCatalog1() {
     const knownLabels: Record<string, string> = { clothing: "Clothing", shoe: "Shoes", pants: "Pants", bags: "Bags", fragrance: "Fragrance", watches: "Watches", ACC: "Accessories", lego: "Lego" };
     const categories = [...new Set(runtimeCatalogIndex.map((item) => item.category).filter(Boolean))].map((key) => ({ key, label: labels.get(key) || knownLabels[key] || key }));
     const platformNames = [...new Set(runtimeCatalogIndex.flatMap((item) => item.platformKeys || []))].sort((a, b) => a.localeCompare(b));
-    const quickCategories = quickCategoryOptions.map((definition) => {
-      const match = runtimeCatalogIndex.find((item) => definition.key === LONG_SLEEVE_CATEGORY
-        ? isLongSleeve(item)
-        : item.category === definition.key);
+    const quickCategories = quickCategoryDefinitions.map((definition) => {
+      const match = runtimeCatalogIndex.find((item) => definition.key === "selection"
+        ? normalizeFacetToken(item.subCategory) === "selection"
+        : definition.key === LONG_SLEEVE_CATEGORY
+          ? isLongSleeve(item)
+          : item.category === definition.key);
       return { key: definition.key, label: definition.label, thumbnail: match?.thumbnail || meta.quickCategories?.find((item) => item.key === definition.key)?.thumbnail || placeholder };
     });
     return {
@@ -604,7 +612,7 @@ export default function SpreadsheetCatalog1() {
       quickCategories,
       platforms: platformNames.map((key) => ({ key, label: key })),
     };
-  }, [meta, runtimeCatalogIndex]);
+  }, [meta, runtimeCatalogIndex, quickCategoryDefinitions]);
 
   useEffect(() => {
     if (!catalogMeta || !view.platform) return;
@@ -685,12 +693,13 @@ export default function SpreadsheetCatalog1() {
   }, [imagePreviewItem]);
 
   const categories = catalogMeta?.categories || [];
-  const quickCategories = quickCategoryOptions.map((item) => ({
+  const quickCategories = quickCategoryDefinitions.map((item) => ({
     ...item,
     thumbnail: catalogMeta?.quickCategories?.find((category) => category.key === item.key)?.thumbnail || placeholder,
   }));
   const categoryOptions = [
     ...categories,
+    ...(showSelectionCategory ? [{ key: "selection", label: "Selection" }] : []),
     ...CATEGORY_OPTIONS
       .filter((option) => !categories.some((item) => normalizeFacetToken(item.key) === option.value))
       .filter((option) => !(option.value === "accessories" && categories.some((item) => normalizeFacetToken(item.key) === "acc")))
@@ -701,9 +710,11 @@ export default function SpreadsheetCatalog1() {
   const categoryTokens = splitFacetTokens(view.category);
   const categoryTokenLabel = (token: string) => token === LONG_SLEEVE_CATEGORY
     ? "Long sleeve"
-    : categories.find((item) => normalizeFacetToken(item.key) === token)?.label
-      || CATEGORY_OPTIONS.find((option) => option.value === token)?.label
-      || token;
+    : token === "selection"
+      ? "Selection"
+      : categories.find((item) => normalizeFacetToken(item.key) === token)?.label
+        || CATEGORY_OPTIONS.find((option) => option.value === token)?.label
+        || token;
   const selectedCategoryLabel = categoryTokens.length ? categoryTokens.map(categoryTokenLabel).join(", ") : "All categories";
   const selectedCategoryValue = categoryOptions.some((item) => item.key === view.category) ? view.category : "";
   const facetLabel = (value: string, options: Array<{ value: string; label: string }>) =>
@@ -1119,7 +1130,7 @@ export default function SpreadsheetCatalog1() {
 
       <div className="spreadsheet-quick-categories" role="group" aria-label="Quick category filters" aria-busy={quickCategoryBusy}>
         <span className="spreadsheet-quick-category-label"><strong>Product Categories</strong><small>Click a tile to filter the catalog</small></span>
-        <div className="spreadsheet-quick-category-buttons">{quickCategories.map((item) => {
+        <div className={`spreadsheet-quick-category-buttons${showSelectionCategory ? " has-selection" : ""}`}>{quickCategories.map((item) => {
           const active = view.category === item.key;
           const pending = quickCategoryBusy && pendingQuickCategory === item.key;
           return <button key={item.key} type="button" className={[active ? "is-active" : "", pending ? "is-loading" : ""].filter(Boolean).join(" ")} aria-pressed={active} aria-busy={pending} disabled={loading || quickCategoryBusy} onClick={() => setQuickCategory(active ? "" : item.key, item.key)}><img className="spreadsheet-quick-category-image" src={item.thumbnail} alt="" aria-hidden="true" loading="lazy" decoding="async" /><span className="spreadsheet-quick-category-button-label"><strong>{item.label}</strong>{pending ? <span className="spreadsheet-quick-category-spinner" aria-hidden="true" /> : <ArrowRight size={15} aria-hidden="true" />}</span></button>;
