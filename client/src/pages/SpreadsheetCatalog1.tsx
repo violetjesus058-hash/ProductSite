@@ -477,7 +477,9 @@ export default function SpreadsheetCatalog1() {
   // /spreadsheet1 的排查入口：把源数据里的 Selection 兜底分类单独暴露出来。
   const showSelectionCategory = catalogBasePath().endsWith("/catalog-data-1");
   const quickCategoryDefinitions = useMemo(
-    () => showSelectionCategory ? [...quickCategoryOptions, { key: "selection", label: "Selection" }] : quickCategoryOptions,
+    () => showSelectionCategory
+      ? [{ key: "selection", label: "Selection" }, ...quickCategoryOptions]
+      : quickCategoryOptions,
     [showSelectionCategory],
   );
 
